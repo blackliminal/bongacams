@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>bongacams — видеочат онлайн</title>
+<meta name="description" content="bongacams (bongаcams) — вход в популярный видеочат. Откройте сайт и общайтесь онлайн в один клик.">
+<meta name="keywords" content="bongacams, bongаcams, bonga cams, бонгакамс, бонга камс, видеочат, онлайн чат, вебкам, live cam">
+<meta name="author" content="bongacams">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="rating" content="adult">
+<meta name="theme-color" content="#0b0710">
+<!-- Замените на ваш адрес GitHub Pages -->
+<link rel="canonical" href="https://USERNAME.github.io/REPOSITORY/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bongacams">
+<meta property="og:title" content="bongacams — видеочат онлайн">
+<meta property="og:description" content="Вход в популярный видеочат в один клик.">
+<meta property="og:url" content="https://USERNAME.github.io/REPOSITORY/">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="bongacams — видеочат онлайн">
+<meta name="twitter:description" content="Вход в популярный видеочат в один клик.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "bongacams",
+  "url": "https://USERNAME.github.io/REPOSITORY/",
+  "inLanguage": "ru"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0b0710;
+    --accent-1: #ff2e7e;
+    --accent-2: #ff7a3d;
+    --text: #fff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: env(safe-area-inset-top) 1.5rem env(safe-area-inset-bottom);
+    text-align: center;
+    isolation: isolate;
+  }
+
+  /* видео на весь экран на любом устройстве (обрезается по краям, не растягивается) */
+  .bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    z-index: -2;
+    background: radial-gradient(ellipse at 50% 30%, #3a1030 0%, #0b0710 70%);
+    pointer-events: none;
+  }
+
+  /* затемнение видео */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(8,4,12,.55) 0%, rgba(8,4,12,.45) 45%, rgba(8,4,12,.8) 100%);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.5rem, 4vh, 3rem);
+    max-width: 92vw;
+  }
+
+  h1 {
+    font-weight: 800;
+    font-size: clamp(2.4rem, 9vw, 7rem);
+    letter-spacing: .06em;
+    line-height: 1;
+    text-transform: lowercase;
+    text-shadow: 0 4px 40px rgba(0,0,0,.6);
+  }
+
+  .btn {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    padding: clamp(1rem, 2.2vw, 1.6rem) clamp(1.8rem, 6vw, 4.5rem);
+    font: 600 clamp(1rem, 2vw, 1.6rem)/1.25 "Montserrat", system-ui, sans-serif;
+    letter-spacing: .08em;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    background: linear-gradient(110deg, var(--accent-1), var(--accent-2));
+    box-shadow: 0 10px 40px rgba(255, 46, 126, .45), inset 0 1px 0 rgba(255,255,255,.35);
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: pulse 2.8s ease-in-out infinite;
+  }
+  .btn:hover, .btn:focus-visible {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 16px 56px rgba(255, 46, 126, .7), inset 0 1px 0 rgba(255,255,255,.45);
+    outline: none;
+  }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .btn:active { transform: scale(.98); }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 10px 40px rgba(255,46,126,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+    50%      { box-shadow: 0 10px 64px rgba(255,122,61,.65), inset 0 1px 0 rgba(255,255,255,.35); }
+  }
+
+  /* счётчик посетителей — только цифры */
+  .visits {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(env(safe-area-inset-bottom) + 1rem);
+    text-align: center;
+    font: 300 clamp(.9rem, 1.6vw, 1.4rem)/1 "Montserrat", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .2em;
+    color: rgba(255,255,255,.65);
+    text-shadow: 0 2px 12px rgba(0,0,0,.6);
+    min-height: 1em;
+  }
+
+  /* SEO-текст внизу страницы */
+  .seo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(env(safe-area-inset-bottom) + 3rem);
+    width: min(92vw, 42rem);
+    text-align: center;
+    font: 300 clamp(.7rem, 1.2vw, 1rem)/1.5 "Montserrat", system-ui, sans-serif;
+    color: rgba(255,255,255,.55);
+    text-shadow: 0 2px 12px rgba(0,0,0,.7);
+  }
+  @media (max-height: 520px) { .seo { font-size: .62rem; bottom: calc(env(safe-area-inset-bottom) + 2.4rem); } }
+  @media (min-width: 1920px) { .seo { width: 56rem; font-size: 1.15rem; bottom: calc(env(safe-area-inset-bottom) + 4rem); } }
+  @media (min-width: 3000px) { .seo { width: 90rem; font-size: 1.9rem; bottom: calc(env(safe-area-inset-bottom) + 6rem); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { animation: none; transition: none; }
+  }
+
+  /* большие экраны / ТВ */
+  @media (min-width: 1920px) {
+    h1 { font-size: 8rem; }
+    .btn { font-size: 1.8rem; padding: 1.8rem 5rem; }
+    .visits { font-size: 1.6rem; }
+  }
+  @media (min-width: 3000px) {
+    h1 { font-size: 12rem; }
+    .btn { font-size: 3rem; padding: 2.6rem 8rem; }
+    .visits { font-size: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+  <main class="hero">
+    <video class="bg-video" id="bg" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true">
+      <source src="bg.mp4" type="video/mp4">
+    </video>
+
+    <div class="content">
+      <h1>bongacams</h1>
+      <a class="btn" id="cta" href="https://bongacams4.com/track?c=792614" target="_blank" rel="noopener sponsored nofollow">жду тебя на сайте</a>
+    </div>
+
+    <p class="seo" lang="ru">bongacams (бонгакамс) — популярный видеочат для общения онлайн. Нажмите кнопку, чтобы перейти на сайт bongacams и начать общение прямо сейчас.</p>
+
+    <div class="visits" id="visits" aria-label="visits"></div>
+  </main>
+
+<script>
+(function () {
+  /* ---------- Автоперевод кнопки по языку браузера ---------- */
+  var T = {
+    ru: "жду тебя на сайте",
+    en: "I'm waiting for you on the site",
+    uk: "Чекаю на тебе на сайті",
+    be: "Чакаю цябе на сайце",
+    kk: "Сені сайтта күтемін",
+    uz: "Seni saytda kutaman",
+    az: "Səni saytda gözləyirəm",
+    hy: "Սպասում եմ քեզ կայքում",
+    ka: "გელოდები საიტზე",
+    es: "Te espero en el sitio",
+    ca: "T'espero al lloc",
+    pt: "Te espero no site",
+    fr: "Je t'attends sur le site",
+    de: "Ich warte auf dich auf der Seite",
+    it: "Ti aspetto sul sito",
+    nl: "Ik wacht op je op de site",
+    pl: "Czekam na ciebie na stronie",
+    cs: "Čekám na tebe na webu",
+    sk: "Čakám na teba na stránke",
+    sl: "Čakam te na strani",
+    hr: "Čekam te na stranici",
+    bs: "Čekam te na stranici",
+    sr: "Чекам те на сајту",
+    mk: "Те чекам на сајтот",
+    bg: "Чакам те на сайта",
+    ro: "Te aștept pe site",
+    hu: "Várlak az oldalon",
+    el: "Σε περιμένω στο site",
+    sq: "Të pres në faqe",
+    tr: "Seni sitede bekliyorum",
+    sv: "Jag väntar på dig på sidan",
+    no: "Jeg venter på deg på siden",
+    da: "Jeg venter på dig på siden",
+    fi: "Odotan sinua sivustolla",
+    is: "Ég bíð eftir þér á síðunni",
+    et: "Ootan sind lehel",
+    lv: "Gaidu tevi vietnē",
+    lt: "Laukiu tavęs svetainėje",
+    ar: "أنتظرك على الموقع",
+    he: "מחכה לך באתר",
+    fa: "منتظرت در سایت هستم",
+    ur: "میں سائٹ پر تمہارا انتظار کر رہا ہوں",
+    hi: "साइट पर तुम्हारा इंतज़ार है",
+    bn: "আমি সাইটে তোমার অপেক্ষায় আছি",
+    th: "รอคุณอยู่บนเว็บไซต์",
+    vi: "Mình đợi bạn trên trang web",
+    id: "Aku menunggumu di situs",
+    ms: "Saya menunggu awak di laman web",
+    tl: "Hinihintay kita sa site",
+    fil: "Hinihintay kita sa site",
+    zh: "我在网站等你",
+    "zh-tw": "我在網站等你",
+    ja: "サイトで待ってるよ",
+    ko: "사이트에서 기다릴게",
+    sw: "Nakusubiri kwenye tovuti",
+    af: "Ek wag vir jou op die webwerf"
+  };
+  var RTL = { ar: 1, he: 1, fa: 1, ur: 1 };
+
+  function pickLang() {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var l = String(list[i]).toLowerCase();
+      var base = l.split("-")[0];
+      if (base === "zh" && /tw|hk|mo|hant/.test(l)) return "zh-tw";
+      if (base === "nb" || base === "nn") return "no";
+      if (T[l]) return l;
+      if (T[base]) return base;
+    }
+    return "en";
+  }
+
+  var cta = document.getElementById("cta");
+  var code = pickLang();
+  cta.textContent = T[code];
+  cta.setAttribute("lang", code === "zh-tw" ? "zh-TW" : code);
+  cta.setAttribute("dir", RTL[code] ? "rtl" : "ltr");
+
+  /* ---------- Счётчик посещений (только цифры) ---------- */
+  var el = document.getElementById("visits");
+  var API = "https://abacus.jasoncameron.dev";
+  var NS = "bongacams-landing-792614";
+  var KEY = "visits";
+  var counted = false;
+  try { counted = sessionStorage.getItem("visit_counted") === "1"; } catch (e) {}
+
+  fetch(API + (counted ? "/get/" : "/hit/") + NS + "/" + KEY)
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && typeof d.value === "number") {
+        el.textContent = String(d.value);
+        try { sessionStorage.setItem("visit_counted", "1"); } catch (e) {}
+      }
+    })
+    .catch(function () { /* если сервис недоступен — ничего не показываем */ });
+
+  /* ---------- Автозапуск видео (iOS/Android) ---------- */
+  var v = document.getElementById("bg");
+  v.muted = true;
+  var p = v.play();
+  if (p && p.catch) p.catch(function () {
+    document.addEventListener("touchstart", function once() {
+      v.play(); document.removeEventListener("touchstart", once);
+    }, { passive: true });
+  });
+})();
+</script>
+</body>
+</html>
